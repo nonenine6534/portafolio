@@ -1,621 +1,309 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Portafolio de Carlos Destrades — Desarrollador de software. Backend con Python y FastAPI, frontend con React y JavaScript, apps Android nativas con Kotlin." />
-    <link rel="icon" href="data:," />
-    <title>Carlos Destrades — Desarrollador de Software</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --paper: #faf9f6;
-        --surface: #ffffff;
-        --surface-2: #f1efe9;
-        --ink: #1c1a17;
-        --ink-2: #4c4741;
-        --ink-3: #7d766c;
-        --line: #e2ded4;
-        --accent: #b3372a;
-        --accent-ink: #ffffff;
-        --accent-soft: #f7e8e4;
-        --code-bg: #211d1a;
-        --code-ink: #f3ede4;
-        --code-dim: #a89e90;
-        --code-accent: #e8876f;
-        --shadow: 0 1px 2px rgba(28, 26, 23, .05), 0 10px 30px -18px rgba(28, 26, 23, .25);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #141210;
-          --surface: #1d1a17;
-          --surface-2: #26221e;
-          --ink: #f0ebe3;
-          --ink-2: #c9c1b4;
-          --ink-3: #948b7d;
-          --line: #35302a;
-          --accent: #e0664f;
-          --accent-ink: #1a0f0c;
-          --accent-soft: #33201b;
-          --code-bg: #0d0b0a;
-          --code-ink: #f3ede4;
-          --code-dim: #9a9082;
-          --code-accent: #e8876f;
-          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -18px rgba(0,0,0,.7);
-        }
-      }
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<meta name="description" content="Portafolio de Carlos Destrades — Fullstack Dev. React, TypeScript, Django, FastAPI y Express.js. Software de seguridad marítima offline desde La Habana, Cuba."/>
+<link rel="icon" href="data:,"/>
+<title>Carlos Destrades — Fullstack Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--paper:#faf9f6;--white:#fff;--ink:#111;--grey:#888;--grey2:#999;--grey-light:#c4c4c4;--line:#e5e5e5;--green:#00c853;--amber:#f59e0b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:#111;color:#fff}
+.wrap{max-width:80rem;margin:0 auto;padding:0 1.25rem}
+@media(min-width:768px){.wrap{padding:0 2.5rem}}
+.label{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+header.site{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,249,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;min-height:4.5rem;gap:1rem}
+.logo{width:2.75rem;height:2.75rem;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;text-decoration:none;flex:none}
+.nav nav{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#555;text-decoration:none;padding:.7rem .8rem;min-height:2.75rem;display:inline-flex;align-items:center}
+.nav nav a:hover{color:#111;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:640px){.wrap{padding:0 .9rem}.logo{width:2.3rem;height:2.3rem;font-size:.72rem}.nav nav{flex-wrap:nowrap;gap:0}.nav nav a{padding:.6rem .32rem;font-size:.58rem;letter-spacing:.05em;white-space:nowrap}}
+.hero{position:relative;overflow:hidden;padding:9.5rem 0 5.5rem;min-height:100svh;display:flex;align-items:center;background:var(--white)}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.badge{display:inline-flex;align-items:center;gap:.65rem;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#666;margin-bottom:1.6rem}
+.badge .dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,200,83,.45);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 .55rem rgba(0,200,83,0)}100%{box-shadow:0 0 0 0 rgba(0,200,83,0)}}
+h1{margin:0;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.035em;font-size:clamp(3.4rem,11vw,8.5rem)}
+h1 .grey{display:block;color:var(--grey-light)}
+.role{border-left:2px solid #111;padding-left:1.4rem;margin:2.6rem 0 0;max-width:52rem}
+.role .r{font-size:clamp(1.15rem,2.6vw,1.65rem);font-weight:500;line-height:1.35;margin:0 0 .8rem}
+.role p{color:#777;font-size:1.08rem;margin:0;max-width:42rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.6rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:1rem 1.7rem;min-height:3.4rem;border:1px solid #111;transition:background .15s,color .15s}
+.btn svg{width:1rem;height:1rem}
+.btn.solid{background:#222;color:#fff}.btn.solid:hover{background:#000}
+.btn.outline{background:transparent;color:#111;border-color:#ccc}.btn.outline:hover{border-color:#111}
+.loc{margin-top:3.2rem;display:flex;align-items:center;gap:.55rem;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.loc svg{width:1rem;height:1rem}
+.chevron{position:absolute;right:2.5rem;bottom:2.2rem;color:#bbb;animation:bob 2.4s ease-in-out infinite;z-index:1}
+.chevron svg{width:1.6rem;height:1.6rem;display:block}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media(max-width:640px){.hero{padding-top:7.5rem}.chevron{display:none}}
+section{padding:5.5rem 0}
+@media(min-width:768px){section{padding:7rem 0}}
+h2{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;font-size:clamp(2.4rem,6vw,4.2rem)}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;border-bottom:1px solid #ccc;padding-bottom:1.6rem;margin-bottom:3rem;flex-wrap:wrap}
+.sec-top .icon{color:#aaa}.sec-top .icon svg{width:2.2rem;height:2.2rem;display:block}
+.about{background:var(--white)}
+.about-grid{display:grid;gap:2.5rem}
+@media(min-width:900px){.about-grid{grid-template-columns:16rem 1fr;gap:4rem}}
+.about .label{border-bottom:1px solid #ccc;padding-bottom:.9rem;display:inline-block}
+.about .big{font-size:clamp(1.45rem,3.2vw,2.35rem);line-height:1.45;font-weight:400;margin:0}
+.about .big strong{font-weight:700}
+.about-cols{display:grid;gap:2.5rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:2.2rem}
+@media(min-width:760px){.about-cols{grid-template-columns:1fr 1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.pill{border:1px solid #ddd;background:#fff;padding:.55rem 1rem;font-size:.92rem}
+.edu{margin-top:1.1rem;display:flex;gap:.8rem;align-items:flex-start}
+.edu svg{width:1.35rem;height:1.35rem;flex:none;margin-top:.15rem;color:#555}
+.edu b{display:block}.edu span{color:#777;font-size:.94rem;display:block}
+.recog{border-top:1px solid var(--line);margin-top:2.6rem;padding-top:2rem}
+.recog ul{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.8rem 2.2rem}
+.recog li{display:flex;gap:.55rem;align-items:baseline;font-size:.98rem}
+.recog .star{color:var(--amber);font-size:1.05rem}
+.exp-row{display:grid;gap:1.2rem;padding:2.6rem 0;border-bottom:1px solid #ddd}
+@media(min-width:900px){.exp-row{grid-template-columns:22rem 1fr;gap:4rem}}
+.exp-row .when{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--grey2);margin:0 0 .7rem}
+.exp-row h3{margin:0 0 .5rem;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1}
+.exp-row .where{color:#666;font-size:.94rem;display:flex;gap:.4rem;align-items:center;margin:0}
+.exp-row .where svg{width:.95rem;height:.95rem}
+.exp-row .cargo{font-size:1.25rem;font-weight:600;margin:0 0 1.2rem}
+.exp-row ul{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.exp-row li{color:#666;padding-left:1.5rem;position:relative}
+.exp-row li::before{content:"";position:absolute;left:0;top:.55em;width:.45rem;height:.45rem;background:#bbb}
+.projects{background:var(--white)}
+.filters{display:flex;gap:1.6rem}
+.filters button{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;background:none;border:none;cursor:pointer;color:var(--grey2);padding:.7rem .1rem;min-height:2.75rem}
+.filters button[aria-pressed="true"]{color:#111;text-decoration:underline;text-underline-offset:6px;font-weight:700}
+.proj-grid{display:grid;gap:1.4rem}
+@media(min-width:700px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.proj-grid{grid-template-columns:1fr 1fr 1fr}}
+.proj{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;padding:1.9rem;text-decoration:none;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:#111;transform:translateY(-3px)}
+.proj[hidden]{display:none}
+.proj .sq{position:absolute;top:1rem;right:1rem;width:.5rem;height:.5rem;background:#111}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem}
+.cat{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);padding:.35rem .6rem}
+.arrow{color:#999;font-size:1.05rem}
+.proj h3{margin:0 0 .8rem;font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.proj p{color:#777;margin:0 0 1.6rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tags span{font-family:"JetBrains Mono",monospace;font-size:.7rem;background:#f3f3f1;color:#666;padding:.35rem .6rem}
+.skills .sub{text-align:center;color:#888;margin:-1rem 0 3rem}
+.skill-grid{display:grid;gap:1.4rem}
+@media(min-width:700px){.skill-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.skill-grid{grid-template-columns:1fr 1fr 1fr}}
+.skill{border:1px solid var(--line);background:#fff;padding:1.9rem}
+.skill h3{margin:0 0 1.4rem;font-size:1.08rem;font-weight:700;display:flex;align-items:center;gap:.65rem}
+.skill h3 svg{width:1.3rem;height:1.3rem;color:#444}
+.skill .tags span{background:#fff;border:1px solid #e0e0e0;padding:.5rem .75rem;font-size:.76rem;color:#555}
+.contact{background:#0a0a0a;color:#fff;padding-bottom:3rem}
+.contact-grid{display:grid;gap:3.5rem}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:5rem}}
+.contact h2 .grey{display:block;color:#555}
+.contact .lead{color:#aaa;font-size:1.08rem;max-width:28rem;margin:1.8rem 0 2.6rem}
+.crow{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.3rem;font-family:"JetBrains Mono",monospace;font-size:.88rem;word-break:break-all}
+.crow .box{width:3rem;height:3rem;border:1px solid #333;display:grid;place-items:center;flex:none}
+.crow svg{width:1.15rem;height:1.15rem}
+.crow a{text-decoration:none}.crow a:hover{text-decoration:underline;text-underline-offset:4px}
+.connect .label{color:#888;display:block;margin-bottom:1.4rem}
+.social{display:flex;align-items:center;gap:1rem;border:1px solid #2a2a2a;padding:1.5rem 1.6rem;text-decoration:none;margin-bottom:1.1rem;font-weight:600;transition:border-color .15s,background .15s}
+.social:hover{border-color:#888;background:#141414}
+.social svg{width:1.4rem;height:1.4rem;flex:none}
+.social small{display:block;color:#888;font-weight:400;font-family:"JetBrains Mono",monospace;font-size:.75rem;margin-top:.15rem}
+.social .ext{margin-left:auto;color:#777;width:1.1rem;height:1.1rem}
+footer{background:#0a0a0a;color:#666;border-top:1px solid #222;padding:1.8rem 0 2.4rem;font-family:"JetBrains Mono",monospace;font-size:.78rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="#inicio" aria-label="Carlos Destrades — inicio">CD</a>
+<nav aria-label="Secciones"><a href="#sobre-mi">Sobre mí</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#skills">Skills</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+<main>
+<div class="hero" id="inicio">
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="wrap">
+<span class="badge"><span class="dot"></span>Disponible para proyectos</span>
+<h1>Carlos<span class="grey">Destrades</span></h1>
+<div class="role">
+<p class="r">Fullstack Dev | React, TypeScript, Django, FastAPI &amp; Express.js | Clean Code &amp; AI Systems | Building Smart Apps</p>
+<p>Ingeniero en Ciencias Informáticas graduado de la UCI. Construyo productos completos —del backend a la interfaz— con foco en software de seguridad marítima que funciona sin conexión.</p>
+</div>
+<div class="cta">
+<a class="btn solid" href="#contacto">Hablemos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+<a class="btn outline" href="https://github.com/nonenine6534" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.27.07.37-.12.37-.28 0-.14-.01-.6-.01-1.18-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</div>
+<p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>La Habana, Cuba — Disponible globalmente · Remoto</p>
+</div>
+<a class="chevron" href="#sobre-mi" aria-label="Bajar a Sobre mí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</div>
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { animation: none !important; transition: none !important; }
-      }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "Source Serif 4", Georgia, serif;
-        font-size: 1.0625rem;
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-      h1, h2, h3, .sans { font-family: "Archivo", system-ui, sans-serif; }
-      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-      a { color: var(--accent); }
-      ::selection { background: var(--accent); color: var(--accent-ink); }
+<section class="about" id="sobre-mi"><div class="wrap about-grid">
+<div class="reveal"><span class="label">Sobre mí</span></div>
+<div class="reveal">
+<p class="big">Desarrollador <strong>full-stack</strong> que construye productos completos: APIs con Python y Node, interfaces con React y TypeScript, y apps Android nativas con Kotlin. Escribo <strong>código comentado y probado</strong>, y mi especialidad es el <strong>software de seguridad marítima</strong> que funciona a bordo, sin depender de internet.</p>
+<div class="about-cols">
+<div><span class="label">Idiomas</span><div class="pills"><span class="pill">Español (Nativo)</span><span class="pill">English B1+ (Intermediate)</span></div></div>
+<div><span class="label">Educación</span>
+<div class="edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+<div><b>Ingeniería en Ciencias Informáticas</b><span>Universidad de las Ciencias Informáticas (UCI)</span><span>Graduado · Diciembre de 2025</span></div></div></div>
+</div>
+<div class="recog"><span class="label">Reconocimientos</span>
+<ul>
+<li><span class="star">★</span>EyeSOS presentado al concurso Mi Idea 3CE</li>
+<li><span class="star">★</span>Un proyecto diario de seguridad marítima y aérea publicado en GitHub</li>
+<li><span class="star">★</span>Docencia de programación en la UCI</li>
+</ul></div>
+</div></div></section>
 
-      .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-      @media (min-width: 720px) { .wrap { padding: 0 2rem; } }
+<section id="experiencia"><div class="wrap">
+<div class="sec-top reveal"><h2>Experiencia</h2><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span></div>
 
-      /* ---------- Nav ---------- */
-      header.site {
-        position: sticky; top: 0; z-index: 20;
-        background: color-mix(in srgb, var(--paper) 88%, transparent);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-      }
-      .nav {
-        display: flex; align-items: center; gap: .5rem;
-        min-height: 3.75rem;
-      }
-      .nav .brand {
-        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .95rem;
-        color: var(--ink); text-decoration: none; letter-spacing: -.01em;
-        display: inline-flex; align-items: center; gap: .55rem;
-        min-height: 2.75rem; padding: .25rem .25rem .25rem 0;
-      }
-      .nav .brand .dot {
-        width: .55rem; height: .55rem; border-radius: 50%;
-        background: var(--accent); flex: none;
-      }
-      .nav nav { margin-left: auto; display: flex; align-items: center; gap: .15rem; flex-wrap: wrap; }
-      .nav nav a {
-        color: var(--ink-2); text-decoration: none;
-        font-family: "Archivo", sans-serif; font-size: .9rem; font-weight: 600;
-        padding: .55rem .7rem; border-radius: .5rem; min-height: 2.75rem;
-        display: inline-flex; align-items: center;
-      }
-      .nav nav a:hover { color: var(--ink); background: var(--surface-2); }
-      .nav nav a.gh {
-        background: var(--ink); color: var(--paper); margin-left: .35rem;
-      }
-      .nav nav a.gh:hover { background: var(--accent); color: var(--accent-ink); }
-      @media (max-width: 560px) {
-        .nav nav a:not(.gh) { display: none; }
-      }
+<article class="exp-row reveal">
+<div><p class="when">2025 — Actualidad</p><h3>EyeSOS</h3><p class="where">⌖ La Habana, Cuba</p></div>
+<div><p class="cargo">Creador y desarrollador — software de seguridad a bordo</p>
+<ul>
+<li>Plataforma offline que lee los sensores del buque: propulsión, electricidad, sentinas, tanques, gobierno y navegación, con alarmas e informe de estado.</li>
+<li>Apoyo a la maniobra: hélice de proa, peso y estabilidad, geocercas de arrecifes y rompeolas con margen bajo la quilla (UKC).</li>
+<li>Prevención de colisiones con CPA/TCPA y reglas COLREG, integrada con proyectos abiertos: Signal K, CANboat, SensESP y AIS-catcher.</li>
+</ul></div></article>
 
-      /* ---------- Hero ---------- */
-      .hero { padding: 3.5rem 0 3rem; }
-      @media (min-width: 720px) { .hero { padding: 5rem 0 4rem; } }
-      .hero-grid {
-        display: grid; gap: 2.25rem; align-items: start;
-      }
-      @media (min-width: 860px) {
-        .hero-grid { grid-template-columns: 1fr 21rem; gap: 3rem; }
-      }
-      .hero .status {
-        display: inline-flex; align-items: center; gap: .5rem;
-        font-family: "IBM Plex Mono", monospace; font-size: .8rem; font-weight: 500;
-        color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px;
-        padding: .4rem .85rem; background: var(--surface);
-      }
-      .hero .status .pulse {
-        width: .5rem; height: .5rem; border-radius: 50%; background: #3d9d63; flex: none;
-        animation: pulse 2.4s ease-in-out infinite;
-      }
-      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-      .hero h1 {
-        font-size: clamp(2.6rem, 7.5vw, 4.4rem);
-        line-height: 1.02; letter-spacing: -.03em; font-weight: 800;
-        margin: 1.1rem 0 .35rem;
-      }
-      .hero .role {
-        font-family: "Archivo", sans-serif; font-weight: 600;
-        font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--accent);
-        margin: 0 0 1.1rem; letter-spacing: -.01em;
-      }
-      .hero .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 36rem; margin: 0 0 1.75rem; }
-      .hero .lede strong { color: var(--ink); font-weight: 600; }
-      .cta-row { display: flex; flex-wrap: wrap; gap: .65rem; }
-      .btn {
-        display: inline-flex; align-items: center; gap: .5rem;
-        font-family: "Archivo", sans-serif; font-weight: 600; font-size: .95rem;
-        text-decoration: none; border-radius: .6rem;
-        padding: .7rem 1.15rem; min-height: 3rem;
-        border: 1px solid var(--line); color: var(--ink); background: var(--surface);
-        transition: transform .15s ease, background .15s ease, border-color .15s ease;
-      }
-      .btn:hover { transform: translateY(-1px); }
-      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .btn.primary:hover { filter: brightness(1.07); }
-      .btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+<article class="exp-row reveal">
+<div><p class="when">2025 — Actualidad</p><h3>Universidad de las Ciencias Informáticas</h3><p class="where">⌖ La Habana, Cuba</p></div>
+<div><p class="cargo">Profesor de programación</p>
+<ul>
+<li>Clases de programación en C++: algoritmos, estructuras de datos y resolución de ejercicios.</li>
+<li>Construí el sitio web institucional de la universidad en HTML, CSS y JavaScript.</li>
+<li>Desarrollé UCI Móvil, la app Android nativa de la universidad con Kotlin y Jetpack Compose.</li>
+</ul></div></article>
 
-      /* Terminal card */
-      .term {
-        background: var(--code-bg); color: var(--code-ink);
-        border-radius: .9rem; box-shadow: var(--shadow);
-        overflow: hidden; font-family: "IBM Plex Mono", monospace;
-      }
-      .term .bar {
-        display: flex; align-items: center; gap: .45rem;
-        padding: .7rem .95rem; border-bottom: 1px solid rgba(255,255,255,.08);
-      }
-      .term .bar i { width: .65rem; height: .65rem; border-radius: 50%; display: block; }
-      .term .bar i:nth-child(1) { background: #d4573f; }
-      .term .bar i:nth-child(2) { background: #d9a441; }
-      .term .bar i:nth-child(3) { background: #4d9e63; }
-      .term .bar span { margin-left: .5rem; font-size: .75rem; color: var(--code-dim); }
-      .term pre {
-        margin: 0; padding: 1.15rem 1.25rem 1.3rem;
-        font-size: .86rem; line-height: 1.75; white-space: pre-wrap; word-break: break-word;
-      }
-      .term .k { color: var(--code-accent); }
-      .term .s { color: #a8c68a; }
-      .term .c { color: var(--code-dim); }
-      .term .mono-big {
-        display: block; font-size: 3.2rem; font-weight: 600; line-height: 1;
-        letter-spacing: -.02em; color: var(--code-ink); margin-bottom: .9rem;
-      }
-      .term .mono-big em { font-style: normal; color: var(--code-accent); }
+<article class="exp-row reveal">
+<div><p class="when">2024 — Actualidad</p><h3>Proyectos independientes</h3><p class="where">⌖ Remoto</p></div>
+<div><p class="cargo">Desarrollador full-stack y móvil</p>
+<ul>
+<li>El Campismo: juego web de simulación con backend FastAPI, frontend React y Three.js, y chat en tiempo real por WebSockets.</li>
+<li>Apps Android nativas en Kotlin, entre ellas Salet, un chat con IA con memoria local.</li>
+<li>Módulos Odoo en curso, tras formarme en la plataforma en la UCI.</li>
+</ul></div></article>
+</div></section>
 
-      /* ---------- Sections ---------- */
-      section { padding: 3rem 0; border-top: 1px solid var(--line); }
-      @media (min-width: 720px) { section { padding: 4rem 0; } }
-      .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
-      .sec-head .num {
-        font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--accent); font-weight: 600;
-      }
-      .sec-head h2 {
-        font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; margin: 0;
-      }
-      .sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+<section class="projects" id="proyectos"><div class="wrap">
+<div class="sec-top reveal"><h2>Proyectos</h2>
+<div class="filters" role="group" aria-label="Filtrar proyectos">
+<button type="button" data-filter="all" aria-pressed="true">Todos</button>
+<button type="button" data-filter="featured" aria-pressed="false">Destacados</button>
+</div></div>
+<div class="proj-grid">
+<a class="proj reveal" data-featured="1" href="https://github.com/nonenine6534/maritime-aviation-safety" target="_blank" rel="noopener"><span class="sq" aria-hidden="true"></span>
+<div class="top"><span class="cat">Seguridad marítima</span><span class="arrow">↗</span></div>
+<h3>EyeSOS Buque</h3><p>Estado completo del barco en una pantalla: sensores, alarmas, estabilidad, geocercas y prevención de colisiones COLREG. Offline y de bajo costo, pensado para flotas menores.</p>
+<div class="tags"><span>Python</span><span>Signal K</span><span>NMEA</span><span>ESP32</span></div></a>
 
-      .about-grid { display: grid; gap: 2rem; }
-      @media (min-width: 860px) { .about-grid { grid-template-columns: 1.6fr 1fr; gap: 3rem; } }
-      .about-grid p { margin: 0 0 1rem; color: var(--ink-2); font-size: 1.1rem; }
-      .about-grid p strong { color: var(--ink); }
-      .facts {
-        background: var(--surface); border: 1px solid var(--line); border-radius: .9rem;
-        padding: 1.25rem 1.4rem; box-shadow: var(--shadow); align-self: start;
-      }
-      .facts h3 {
-        margin: 0 0 .9rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
-        color: var(--ink-3); font-weight: 700;
-      }
-      .facts dl { margin: 0; display: grid; gap: .8rem; }
-      .facts .row { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; }
-      .facts dt { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--ink-3); padding-top: .15rem; }
-      .facts dd { margin: 0; font-family: "Archivo", sans-serif; font-size: .95rem; font-weight: 600; }
+<a class="proj reveal" data-featured="1" href="https://github.com/nonenine6534/maritime-aviation-safety" target="_blank" rel="noopener"><span class="sq" aria-hidden="true"></span>
+<div class="top"><span class="cat">Proyecto diario</span><span class="arrow">↗</span></div>
+<h3>Seguridad marítima y aérea</h3><p>Un proyecto nuevo cada día, publicado y probado: alarma de colisión CPA/TCPA, rutas meteorológicas seguras para buques y más, rotando entre Python, JavaScript, TypeScript, C++ y Kotlin.</p>
+<div class="tags"><span>Python</span><span>JavaScript</span><span>C++</span><span>Kotlin</span></div></a>
 
-      /* Skills */
-      .skills-grid { display: grid; gap: 1rem; }
-      @media (min-width: 640px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
-      @media (min-width: 980px) { .skills-grid { grid-template-columns: 1fr 1fr 1fr; } }
-      .skill-group {
-        background: var(--surface); border: 1px solid var(--line); border-radius: .9rem;
-        padding: 1.3rem 1.4rem 1.4rem; box-shadow: var(--shadow);
-      }
-      .skill-group h3 {
-        margin: 0 0 .85rem; font-size: 1rem; font-weight: 700;
-        display: flex; align-items: center; gap: .6rem;
-      }
-      .skill-group h3 svg { width: 1.15rem; height: 1.15rem; color: var(--accent); flex: none; }
-      .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-      .chip {
-        font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 500;
-        background: var(--surface-2); color: var(--ink-2);
-        border-radius: .45rem; padding: .32rem .6rem;
-      }
+<a class="proj reveal" data-featured="1" href="https://github.com/nonenine6534" target="_blank" rel="noopener"><span class="sq" aria-hidden="true"></span>
+<div class="top"><span class="cat">Juego web</span><span class="arrow">↗</span></div>
+<h3>El Campismo</h3><p>Juego de simulación de vida ambientado en Cuba: mapa explorable, economía, red social interna y sistema de delitos y juicios. Backend FastAPI con WebSockets, JWT y pruebas automatizadas.</p>
+<div class="tags"><span>FastAPI</span><span>React</span><span>Three.js</span><span>WebSockets</span></div></a>
 
-      /* Projects */
-      .featured {
-        display: grid; gap: 0; margin-bottom: 1.25rem;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
-        overflow: hidden; box-shadow: var(--shadow);
-      }
-      @media (min-width: 860px) { .featured { grid-template-columns: 1.15fr 1fr; } }
-      .featured .visual {
-        background: var(--code-bg); color: var(--code-ink);
-        padding: 1.6rem; font-family: "IBM Plex Mono", monospace; font-size: .82rem;
-        line-height: 1.8; display: flex; flex-direction: column; justify-content: center;
-        min-height: 15rem;
-      }
-      .featured .visual .c { color: var(--code-dim); }
-      .featured .visual .k { color: var(--code-accent); }
-      .featured .visual .ok { color: #7fb069; }
-      .featured .body { padding: 1.75rem; }
-      @media (min-width: 720px) { .featured .body { padding: 2.25rem; } }
-      .tag-featured {
-        display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: .72rem; font-weight: 600;
-        letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
-        background: var(--accent-soft); border-radius: .4rem; padding: .3rem .6rem; margin-bottom: .9rem;
-      }
-      .featured h3, .proj h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -.015em; margin: 0 0 .6rem; }
-      .featured p, .proj p { color: var(--ink-2); margin: 0 0 1.1rem; font-size: 1rem; }
-      .stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; }
-      .stack span {
-        font-family: "IBM Plex Mono", monospace; font-size: .74rem; font-weight: 500;
-        border: 1px solid var(--line); border-radius: 999px; padding: .25rem .6rem; color: var(--ink-2);
-      }
-      .proj-link {
-        display: inline-flex; align-items: center; gap: .45rem;
-        font-family: "Archivo", sans-serif; font-weight: 600; font-size: .92rem;
-        text-decoration: none; min-height: 2.5rem;
-      }
-      .proj-link svg { width: 1rem; height: 1rem; }
-      .proj-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+<a class="proj reveal" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
+<div class="top"><span class="cat">App Android</span><span class="arrow">↗</span></div>
+<h3>UCI Móvil</h3><p>Aplicación Android nativa de la Universidad de las Ciencias Informáticas, con arquitectura MVVM, junto al sitio web institucional completo.</p>
+<div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>MVVM</span></div></a>
 
-      .proj-grid { display: grid; gap: 1.25rem; }
-      @media (min-width: 640px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
-      @media (min-width: 980px) { .proj-grid { grid-template-columns: 1fr 1fr 1fr; } }
-      .proj {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
-        padding: 1.6rem; box-shadow: var(--shadow); display: flex; flex-direction: column;
-        transition: transform .18s ease, border-color .18s ease;
-      }
-      .proj:hover { transform: translateY(-3px); border-color: var(--accent); }
-      .proj .idx {
-        font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--ink-3);
-        margin-bottom: .9rem; display: flex; justify-content: space-between; align-items: center;
-      }
-      .proj .idx svg { width: 1.2rem; height: 1.2rem; color: var(--accent); }
-      .proj h3 { font-size: 1.15rem; }
-      .proj p { font-size: .96rem; flex: 1; }
-      .proj .stack { margin-bottom: 0; }
-      .proj .foot { margin-top: 1.1rem; }
+<a class="proj reveal" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
+<div class="top"><span class="cat">IA móvil</span><span class="arrow">↗</span></div>
+<h3>Salet</h3><p>Chat con inteligencia artificial en Android nativo: consume una API de LLM y guarda la memoria de las conversaciones localmente en el dispositivo.</p>
+<div class="tags"><span>Kotlin</span><span>Android</span><span>AI API</span></div></a>
 
-      /* Education */
-      .edu-grid { display: grid; gap: 1.25rem; }
-      @media (min-width: 720px) { .edu-grid { grid-template-columns: 1.3fr 1fr; } }
-      .edu-card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
-        padding: 1.75rem; box-shadow: var(--shadow);
-      }
-      .edu-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .35rem; letter-spacing: -.01em; }
-      .edu-card .where { font-family: "Archivo", sans-serif; color: var(--ink-2); font-weight: 600; font-size: .98rem; margin: 0 0 .8rem; }
-      .edu-card p { color: var(--ink-2); margin: 0; font-size: .98rem; }
-      .edu-card .when {
-        display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: .78rem;
-        color: var(--accent); background: var(--accent-soft); border-radius: .4rem;
-        padding: .28rem .6rem; margin-bottom: 1rem; font-weight: 600;
-      }
-      .lang-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-bottom: 1px dashed var(--line); }
-      .lang-row:last-child { border-bottom: none; }
-      .lang-row .name { font-family: "Archivo", sans-serif; font-weight: 700; }
-      .lang-row .level { font-family: "IBM Plex Mono", monospace; font-size: .82rem; color: var(--ink-2); text-align: right; }
+<a class="proj reveal" href="https://nonenine6534.github.io/portafolio/disenador-ia.html" target="_blank" rel="noopener">
+<div class="top"><span class="cat">Diseño con IA</span><span class="arrow">↗</span></div>
+<h3>Portafolio Diseñador IA</h3><p>Identidad visual, banners y videos animados generados con IA: la otra cara de mi trabajo, entre el código y el diseño.</p>
+<div class="tags"><span>AI Design</span><span>Identidad visual</span><span>Video</span></div></a>
+</div></div></section>
 
-      /* Contact */
-      .contact-box {
-        background: var(--code-bg); color: var(--code-ink); border-radius: 1.1rem;
-        padding: 2.25rem 1.75rem; text-align: left; box-shadow: var(--shadow);
-      }
-      @media (min-width: 720px) { .contact-box { padding: 3rem; } }
-      .contact-box h2 {
-        font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; letter-spacing: -.02em;
-        margin: 0 0 .8rem; color: var(--code-ink);
-      }
-      .contact-box p { color: var(--code-dim); max-width: 34rem; margin: 0 0 1.8rem; font-size: 1.05rem; }
-      .contact-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
-      .contact-actions .btn { background: transparent; border-color: rgba(255,255,255,.25); color: var(--code-ink); }
-      .contact-actions .btn:hover { border-color: var(--code-accent); }
-      .contact-actions .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .contact-actions .btn.primary { color: #1a0f0c; } }
-      .copy-note { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--code-dim); min-height: 1.2em; }
+<section class="skills" id="skills"><div class="wrap">
+<div class="sec-top reveal" style="justify-content:center;border-bottom:none;padding-bottom:0;margin-bottom:1rem"><h2>Stack tecnológico</h2></div>
+<p class="sub reveal">Herramientas y tecnologías con las que construyo aplicaciones completas</p>
+<div class="skill-grid">
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Frontend</h3>
+<div class="tags"><span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Three.js</span></div></div>
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Backend</h3>
+<div class="tags"><span>Python</span><span>Django</span><span>FastAPI</span><span>Node.js</span><span>Express.js</span><span>REST API</span><span>WebSockets</span></div></div>
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Datos</h3>
+<div class="tags"><span>PostgreSQL</span><span>SQLite</span><span>SQL</span><span>Supabase</span></div></div>
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Móvil y sistemas</h3>
+<div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>C++</span><span>Linux</span><span>Docker</span></div></div>
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>IA y herramientas</h3>
+<div class="tags"><span>AI Systems</span><span>LLM APIs</span><span>Odoo</span><span>Git</span><span>GitHub</span><span>Clean Code</span></div></div>
+<div class="skill reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M5 13H2a10 10 0 0 0 20 0h-3"/></svg>Dominio marítimo</h3>
+<div class="tags"><span>Signal K</span><span>NMEA 0183/2000</span><span>AIS</span><span>COLREG</span><span>ESP32</span><span>MQTT</span></div></div>
+</div></div></section>
 
-      footer.site {
-        padding: 2rem 0 2.75rem; color: var(--ink-3);
-        font-family: "IBM Plex Mono", monospace; font-size: .8rem;
-        display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between;
-      }
-
-
-    </style>
-  </head>
-  <body>
-    <header class="site">
-      <div class="wrap nav">
-        <a class="brand" href="#inicio"><span class="dot"></span>carlos.destrades</a>
-        <nav aria-label="Secciones">
-          <a href="#sobre-mi">Sobre mí</a>
-          <a href="#habilidades">Habilidades</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#formacion">Formación</a>
-          <a href="#contacto">Contacto</a>
-          <a class="gh" href="https://github.com/nonenine6534" target="_blank" rel="noopener">GitHub ↗</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <!-- HERO -->
-      <div class="hero wrap" id="inicio">
-        <div class="hero-grid">
-          <div>
-            <span class="status"><span class="pulse"></span>Disponible para trabajo 100 % remoto</span>
-            <h1>Carlos Destrades</h1>
-            <p class="role">Desarrollador de Software</p>
-            <p class="lede">
-              Ingeniero en Ciencias Informáticas recién graduado. Construyo
-              <strong>APIs REST con Python y FastAPI</strong>, interfaces con
-              <strong>React y JavaScript</strong> y <strong>apps Android nativas con Kotlin</strong>,
-              con una base sólida de algoritmos y estructuras de datos en C++.
-            </p>
-            <div class="cta-row">
-              <a class="btn primary" href="#proyectos">Ver proyectos</a>
-              <a class="btn" href="mailto:carlosshelby950@gmail.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                carlosshelby950@gmail.com
-              </a>
-              <a class="btn" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.27.07.37-.12.37-.28 0-.14-.01-.6-.01-1.18-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-
-          <aside class="term" aria-label="Ficha técnica">
-            <div class="bar"><i></i><i></i><i></i><span>carlos@la-habana — zsh</span></div>
-            <pre><span class="mono-big">C<em>D</em></span><span class="c">$ whoami</span>
-<span class="k">nombre</span>    <span class="s">"Carlos Destrades"</span>
-<span class="k">rol</span>       <span class="s">"Software Developer"</span>
-<span class="k">base</span>      <span class="s">"La Habana, Cuba"</span>
-<span class="k">stack</span>     [<span class="s">"FastAPI"</span>, <span class="s">"React"</span>,
-           <span class="s">"Kotlin"</span>, <span class="s">"C++"</span>]
-<span class="k">remoto</span>    <span class="s">true</span></pre>
-          </aside>
-        </div>
-      </div>
-
-      <!-- SOBRE MÍ -->
-      <section id="sobre-mi">
-        <div class="wrap">
-          <div class="sec-head reveal"><span class="num">01</span><h2>Sobre mí</h2><span class="rule"></span></div>
-          <div class="about-grid">
-            <div class="reveal">
-              <p>
-                Soy desarrollador de software graduado de la <strong>Universidad de las Ciencias
-                Informáticas (UCI)</strong>, en La Habana. Mi trabajo está publicado en GitHub y cubre
-                el ciclo completo de una aplicación: el <strong>backend</strong> con Python y FastAPI
-                —APIs REST con pruebas automatizadas—, el <strong>frontend</strong> con React y
-                JavaScript, y el <strong>móvil</strong> con aplicaciones Android nativas en Kotlin y
-                Jetpack Compose.
-              </p>
-              <p>
-                Mi proyecto principal, <strong>El Campismo</strong>, es un juego web de simulación de
-                vida ambientado en Cuba, con backend en FastAPI, chat en tiempo real por WebSockets,
-                autenticación JWT, panel de administración y su propia batería de pruebas. Junto a él
-                mantengo proyectos de APIs, aplicaciones React, apps Android y una colección de
-                algoritmos y estructuras de datos en C++ con pruebas y CMake.
-              </p>
-              <p>
-                Busco mi <strong>primera oportunidad profesional remota</strong>: un equipo donde
-                aportar código real desde el primer día y seguir creciendo como desarrollador.
-              </p>
-            </div>
-            <aside class="facts reveal" aria-label="Datos rápidos">
-              <h3>Datos rápidos</h3>
-              <dl>
-                <div class="row"><dt>Ubicación</dt><dd>La Habana, Cuba</dd></div>
-                <div class="row"><dt>Modalidad</dt><dd>100 % remoto</dd></div>
-                <div class="row"><dt>Título</dt><dd>Ing. en Ciencias Informáticas</dd></div>
-                <div class="row"><dt>Idiomas</dt><dd>Español nativo · Inglés B1+</dd></div>
-                <div class="row"><dt>GitHub</dt><dd>github.com/nonenine6534</dd></div>
-              </dl>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- HABILIDADES -->
-      <section id="habilidades">
-        <div class="wrap">
-          <div class="sec-head reveal"><span class="num">02</span><h2>Habilidades</h2><span class="rule"></span></div>
-          <div class="skills-grid">
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Lenguajes</h3>
-              <div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Kotlin</span><span class="chip">SQL</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>Backend</h3>
-              <div class="chips"><span class="chip">FastAPI</span><span class="chip">Diseño de APIs REST</span><span class="chip">Pydantic</span><span class="chip">SQLite</span><span class="chip">JSON</span><span class="chip">Paginación y filtros</span><span class="chip">Códigos de estado HTTP</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Frontend</h3>
-              <div class="chips"><span class="chip">React</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Diseño responsive</span><span class="chip">Vite</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Móvil</h3>
-              <div class="chips"><span class="chip">Android nativo</span><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">MVVM</span><span class="chip">WebView</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5"/><path d="m9 15 2 2 4-4"/></svg>Pruebas</h3>
-              <div class="chips"><span class="chip">pytest</span><span class="chip">asserts en C++</span><span class="chip">ctest</span></div>
-            </div>
-            <div class="skill-group reveal">
-              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Herramientas y sistemas</h3>
-              <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">CMake</span><span class="chip">VS Code</span><span class="chip">Linux (uso diario)</span><span class="chip">Windows</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROYECTOS -->
-      <section id="proyectos">
-        <div class="wrap">
-          <div class="sec-head reveal"><span class="num">03</span><h2>Proyectos</h2><span class="rule"></span></div>
-
-          <article class="featured reveal">
-            <div class="visual" aria-hidden="true">
-              <div><span class="c"># El Campismo — servidor en marcha</span></div>
-              <div><span class="k">INFO</span>  uvicorn · FastAPI · puerto 8000</div>
-              <div><span class="k">WS</span>    /chat · mensajes en tiempo real</div>
-              <div><span class="k">AUTH</span>  JWT · registro +18 verificado</div>
-              <div><span class="ok">PASS</span>  batería de pruebas automatizadas ✓</div>
-            </div>
-            <div class="body">
-              <span class="tag-featured">Proyecto principal</span>
-              <h3>El Campismo</h3>
-              <p>
-                Juego web de simulación de vida ambientado en Cuba: mapa de barrio explorable,
-                empleos, economía con pesos y USD, red social interna y sistema de delitos, juicios
-                y cárcel. Backend en FastAPI con chat en tiempo real por WebSockets, autenticación
-                JWT, panel de administración y una batería de pruebas automatizadas que cubre la
-                lógica del juego.
-              </p>
-              <div class="stack"><span>FastAPI</span><span>WebSockets</span><span>JWT</span><span>Python</span><span>JavaScript</span><span>pytest</span></div>
-              <a class="proj-link" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.27.07.37-.12.37-.28 0-.14-.01-.6-.01-1.18-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                Ver en GitHub
-              </a>
-            </div>
-          </article>
-
-          <div class="proj-grid">
-            <article class="proj reveal">
-              <div class="idx"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-              <h3>API de Tareas</h3>
-              <p>API REST con FastAPI: modelos Pydantic, rutas organizadas, persistencia en SQLite, paginación y filtros, cubierta por 9 pruebas con pytest.</p>
-              <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>SQLite</span><span>pytest</span></div>
-              <div class="foot"><a class="proj-link" href="https://github.com/nonenine6534/api-tareas-python" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
-            </article>
-
-            <article class="proj reveal">
-              <div class="idx"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg></div>
-              <h3>UCI Móvil y sitio web de la UCI</h3>
-              <p>Aplicación Android nativa de la universidad (Kotlin, Jetpack Compose, arquitectura MVVM) y el sitio web institucional completo en HTML, CSS y JavaScript.</p>
-              <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>MVVM</span><span>HTML/CSS/JS</span></div>
-              <div class="foot"><a class="proj-link" href="https://github.com/nonenine6534" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
-            </article>
-
-            <article class="proj reveal">
-              <div class="idx"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></div>
-              <h3>Salet</h3>
-              <p>Aplicación Android nativa de chat con inteligencia artificial: consume una API de LLM y guarda la memoria de las conversaciones localmente en el dispositivo.</p>
-              <div class="stack"><span>Kotlin</span><span>Android</span><span>API de LLM</span></div>
-            </article>
-
-            <article class="proj reveal">
-              <div class="idx"><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg></div>
-              <h3>Aplicaciones web en React</h3>
-              <p>Colección de aplicaciones construidas con React y Vite: webchat, portafolio personal con modo oscuro, app de tareas con filtros y persistencia, notas con búsqueda en vivo y un juego de memoria.</p>
-              <div class="stack"><span>React</span><span>Vite</span><span>JavaScript</span></div>
-            </article>
-
-            <article class="proj reveal">
-              <div class="idx"><span>06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-              <h3>Algoritmos y estructuras de datos en C++</h3>
-              <p>Ordenamiento, grafos (BFS/DFS) y programación dinámica, con pruebas y compilación mediante CMake y ctest.</p>
-              <div class="stack"><span>C++</span><span>CMake</span><span>ctest</span></div>
-              <div class="foot"><a class="proj-link" href="https://github.com/nonenine6534/algoritmos-cpp" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
-            </article>
-
-            <article class="proj reveal">
-              <div class="idx"><span>07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
-              <h3>Clon de pasarela de pagos <span class="mono" style="font-size:.8rem; color:var(--ink-3); font-weight:500;">(práctica)</span></h3>
-              <p>Interfaz de pasarela de pagos con datos simulados: calculadora multimoneda, tabla de comisiones y formulario de registro con validación.</p>
-              <div class="stack"><span>React</span><span>JavaScript</span></div>
-              <div class="foot"><a class="proj-link" href="https://github.com/nonenine6534/qvapay-clon" target="_blank" rel="noopener">Código en GitHub ↗</a></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- FORMACIÓN -->
-      <section id="formacion">
-        <div class="wrap">
-          <div class="sec-head reveal"><span class="num">04</span><h2>Formación e idiomas</h2><span class="rule"></span></div>
-          <div class="edu-grid">
-            <article class="edu-card reveal">
-              <span class="when">Graduado · Diciembre de 2025</span>
-              <h3>Ingeniería en Ciencias Informáticas</h3>
-              <p class="where">Universidad de las Ciencias Informáticas (UCI) — La Habana, Cuba</p>
-              <p>Formación en programación, algoritmos y estructuras de datos, bases de datos e ingeniería de software. Durante la carrera construí la aplicación Android UCI Móvil y el sitio web institucional de la universidad.</p>
-            </article>
-            <article class="edu-card reveal">
-              <h3 style="margin-bottom:1rem;">Idiomas</h3>
-              <div class="lang-row"><span class="name">Español</span><span class="level">Nativo</span></div>
-              <div class="lang-row"><span class="name">Inglés</span><span class="level">B1+ · Intermedio<br />lectura técnica y comunicación escrita</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACTO -->
-      <section id="contacto" style="border-top:none; padding-top:0;">
-        <div class="wrap">
-          <div class="contact-box reveal">
-            <h2>Hablemos de tu próximo proyecto</h2>
-            <p>Estoy buscando mi primera oportunidad profesional como desarrollador, en modalidad 100 % remota. Si tienes una vacante junior o un proyecto donde encaje mi perfil, escríbeme.</p>
-            <div class="contact-actions">
-              <a class="btn primary" href="mailto:carlosshelby950@gmail.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                Enviar un correo
-              </a>
-              <button class="btn" type="button" id="copyEmail">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copiar correo
-              </button>
-              <a class="btn" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.27.07.37-.12.37-.28 0-.14-.01-.6-.01-1.18-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                github.com/nonenine6534
-              </a>
-            </div>
-            <p class="copy-note" id="copyNote" aria-live="polite" style="margin-top:1rem;"></p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site wrap">
-      <span>© 2026 Carlos Destrades — La Habana, Cuba</span>
-      <span>HTML · CSS · JavaScript — sin frameworks</span>
-    </footer>
-
-    <script>
-      (function () {
-        // Copy email button
-        var btn = document.getElementById("copyEmail");
-        var note = document.getElementById("copyNote");
-        var email = "carlosshelby950@gmail.com";
-        btn.addEventListener("click", function () {
-          function done() { note.textContent = "Correo copiado: " + email; }
-          function fallback() {
-            var ta = document.createElement("textarea");
-            ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
-            document.body.appendChild(ta); ta.select();
-            try { document.execCommand("copy"); done(); }
-            catch (err) { note.textContent = email; }
-            document.body.removeChild(ta);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(done, fallback);
-          } else { fallback(); }
-        });
-      })();
-    </script>
-  </body>
+<section class="contact" id="contacto"><div class="wrap contact-grid">
+<div class="reveal">
+<h2>Trabajemos<span class="grey">Juntos</span></h2>
+<p class="lead">Busco mi primera oportunidad profesional remota como desarrollador. Si tienes una vacante junior o un proyecto donde encaje mi perfil, hablemos.</p>
+<div class="crow"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><a href="mailto:carlosshelby950@gmail.com">carlosshelby950@gmail.com</a></div>
+<div class="crow"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>La Habana, Cuba · Remoto global</span></div>
+</div>
+<div class="connect reveal"><span class="label">Conecta conmigo</span>
+<a class="social" href="https://github.com/nonenine6534" target="_blank" rel="noopener">
+<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.27.07.37-.12.37-.28 0-.14-.01-.6-.01-1.18-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+<span>GitHub<small>@nonenine6534</small></span><span class="ext">↗</span></a>
+<a class="social" href="https://www.facebook.com/yusnely.villalondestrade/" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8Z"/></svg>
+<span>Facebook<small>Carlos Destrades</small></span><span class="ext">↗</span></a>
+<a class="social" href="mailto:carlosshelby950@gmail.com">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+<span>Gmail<small>carlosshelby950@gmail.com</small></span><span class="ext">↗</span></a>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Carlos Destrades. Todos los derechos reservados.</div></footer>
+<script>
+(function(){
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var els=document.querySelectorAll(".reveal");
+if(reduced||!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in")});}
+else{var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0.12});els.forEach(function(el){io.observe(el)});}
+var btns=document.querySelectorAll(".filters button");var cards=document.querySelectorAll(".proj");
+btns.forEach(function(btn){btn.addEventListener("click",function(){
+btns.forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")});
+var f=btn.getAttribute("data-filter");
+cards.forEach(function(card){var show=f==="all"||card.getAttribute("data-featured")==="1";card.hidden=!show;if(show)card.classList.add("in")});
+});});
+var canvas=document.getElementById("particles");if(!canvas)return;
+var ctx=canvas.getContext("2d");var W=0,H=0,t=0,raf=null;
+function draw(){ctx.clearRect(0,0,W,H);var gapX=34,gapY=30;
+for(var x=gapX/2;x<W;x+=gapX){for(var y=H*0.38;y<H+gapY;y+=gapY){
+var wave=Math.sin(x*0.006+t)*26+Math.cos(y*0.01+t*0.7)*14;
+var depth=(y-H*0.38)/(H*0.62);var alpha=0.05+depth*0.4;var size=1+depth*1.6;
+ctx.fillStyle="rgba(90,90,90,"+alpha.toFixed(3)+")";ctx.fillRect(x,y+wave*depth,size,size);}}}
+function resize(){var r=canvas.parentElement.getBoundingClientRect();var dpr=Math.min(window.devicePixelRatio||1,2);
+W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(reduced)draw();}
+function loop(){t+=0.012;draw();raf=requestAnimationFrame(loop);}
+resize();window.addEventListener("resize",resize);
+if(!reduced){loop();document.addEventListener("visibilitychange",function(){
+if(document.hidden){cancelAnimationFrame(raf);raf=null}else if(!raf)loop();});}
+})();
+</script>
+</body>
 </html>
